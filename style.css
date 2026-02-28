@@ -1,0 +1,58 @@
+:root{
+  --bg:#0f1724;
+  --card:#0b1220;
+  --accent:#7c3aed;
+  --muted:#9aa4b2;
+  --success:#16a34a;
+  --danger:#ef4444;
+  --glass: rgba(255,255,255,0.04);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+  background:linear-gradient(180deg,var(--bg),#071028 120%);
+  color:#e6eef6;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+.app{width:100%;max-width:460px}
+.card{
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:14px;
+  padding:28px;
+  box-shadow:0 10px 30px rgba(2,6,23,0.6);
+  border:1px solid rgba(255,255,255,0.03);
+}
+.title{margin:0 0 14px;font-size:1.4rem;text-align:center}
+.controls{display:flex;gap:12px;align-items:center;justify-content:center;margin-bottom:14px}
+.controls select{background:var(--glass);border:1px solid rgba(255,255,255,0.04);padding:8px 10px;border-radius:8px;color:inherit}
+.guess-form{display:flex;gap:10px;align-items:center;justify-content:center}
+input#guess-input{flex:1;padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:inherit;font-size:1rem}
+button{cursor:pointer;padding:10px 14px;border-radius:10px;border:none;background:linear-gradient(90deg,var(--accent),#5b21b6);color:white;font-weight:600;transition:transform .12s ease,box-shadow .12s ease}
+button:hover{transform:translateY(-3px);box-shadow:0 8px 20px rgba(92,33,182,0.18)}
+.secondary{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted);padding:8px 12px}
+.secondary:hover{transform:translateY(-2px);color:var(--accent)}
+.feedback{margin-top:18px;text-align:center;min-height:28px;opacity:0;transform:translateY(6px);transition:opacity .28s ease,transform .28s ease}
+.feedback.visible{opacity:1;transform:translateY(0)}
+.feedback.success{color:var(--success)}
+.feedback.warn{color:var(--accent)}
+.feedback.danger{color:var(--danger)}
+.meta{display:flex;justify-content:space-between;margin-top:14px;color:var(--muted);font-size:0.95rem}
+.actions{display:flex;justify-content:center;margin-top:18px}
+
+/* Responsive */
+@media (max-width:420px){
+  .card{padding:18px}
+  .title{font-size:1.1rem}
+  input#guess-input{padding:10px}
+  button{padding:10px}
+}
+
+/* small utility */
+.muted{color:var(--muted)}
